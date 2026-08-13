@@ -1,0 +1,1 @@
+{"state": "DE", "stateName": "Delaware", "totalNet": 1179, "totalInflow": 15963, "totalOutflow": 14784, "counties": [{"fips": "10005", "county": "Sussex", "inflow": 3819, "outflow": 2999, "net": 820}, {"fips": "10001", "county": "Kent", "inflow": 3344, "outflow": 2953, "net": 391}, {"fips": "10003", "county": "New Castle", "inflow": 8800, "outflow": 8832, "net": -32}]}

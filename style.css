@@ -1,0 +1,292 @@
+/* County Migration Patterns — styles */
+:root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --border: #e7e5e4;
+    --accent: #1d4ed8;
+    --accent-light: #dbeafe;
+    --green: #16a34a;
+    --red: #dc2626;
+    --green-bg: #dcfce7;
+    --red-bg: #fee2e2;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+header .subtitle { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Tabs */
+nav.tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+}
+nav.tabs button {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    background: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.15s, border-color 0.15s;
+}
+nav.tabs button:hover { color: var(--text); }
+nav.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+/* Search panels */
+.search-panel { display: none; }
+.search-panel.active { display: block; }
+
+#search-input, #addr-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    background: var(--card);
+}
+#search-input:focus, #addr-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+
+#state-select {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    outline: none;
+}
+#state-select:focus { border-color: var(--accent); }
+
+/* Nearby inputs */
+.nearby-inputs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.nearby-inputs #addr-input { flex: 2; min-width: 200px; }
+.nearby-inputs #radius-select {
+    padding: 12px 12px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+}
+.nearby-inputs button {
+    padding: 12px 20px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+}
+.nearby-inputs button:hover { opacity: 0.9; }
+
+/* Results list */
+.results-list {
+    margin-top: 12px;
+}
+.result-item {
+    padding: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 6px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.1s;
+}
+.result-item:hover { background: #f5f5f4; }
+.result-item .left { flex: 1; }
+.result-item .name { font-weight: 600; font-size: 0.95rem; }
+.result-item .state { color: var(--text-secondary); font-size: 0.85rem; }
+.result-item .right { text-align: right; }
+.result-item .migration { font-size: 0.85rem; font-weight: 600; }
+.result-item .migration.positive { color: var(--green); }
+.result-item .migration.negative { color: var(--red); }
+
+/* Intro stats */
+#intro { margin-top: 24px; }
+#intro-stats {
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* State results — county table */
+.state-county-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.state-county-table th {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--border);
+    color: var(--text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+}
+.state-county-table th:hover { color: var(--text); }
+.state-county-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+}
+.state-county-table tr { cursor: pointer; }
+.state-county-table tr:hover { background: #f5f5f4; }
+.state-county-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.state-header {
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.state-header strong { font-size: 1.1rem; }
+.state-header .state-summary { color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px; }
+
+/* Detail view */
+#detail.hidden { display: none; }
+#detail { margin-top: 16px; }
+#back-btn {
+    background: none;
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+#back-btn:hover { background: var(--border); color: var(--text); }
+
+.detail-header {
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+}
+.detail-header h2 { font-size: 1.3rem; margin-bottom: 4px; }
+.detail-header .state-name { color: var(--text-secondary); font-size: 0.95rem; }
+.detail-header .migration-summary { display: flex; gap: 20px; margin-top: 16px; flex-wrap: wrap; }
+.detail-header .stat-card {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: var(--radius);
+    text-align: center;
+}
+.stat-card .stat-value { font-size: 1.4rem; font-weight: 700; }
+.stat-card .stat-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+.stat-card.inflow .stat-value { color: var(--green); }
+.stat-card.outflow .stat-value { color: var(--red); }
+.stat-card.net .stat-value.positive { color: var(--green); }
+.stat-card.net .stat-value.negative { color: var(--red); }
+
+.flow-section {
+    margin-bottom: 20px;
+}
+.flow-section h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+}
+.flow-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+.flow-table th {
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 2px solid var(--border);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+.flow-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+}
+.flow-table tr:hover { background: #f5f5f4; }
+.flow-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.flow-table .origin-link { color: var(--accent); cursor: pointer; }
+.flow-table .origin-link:hover { text-decoration: underline; }
+
+/* Chart bar */
+.bar-wrap {
+    display: inline-block;
+    width: 80px;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-left: 6px;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+.bar-fill.inflow { background: var(--green); }
+.bar-fill.outflow { background: var(--red); }
+
+/* Loading */
+.loading { text-align: center; padding: 32px; color: var(--text-secondary); }
+.no-results { text-align: center; padding: 24px; color: var(--text-secondary); }
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+footer a { color: var(--accent); }
+
+/* Responsive */
+@media (max-width: 600px) {
+    body { padding: 12px; }
+    header h1 { font-size: 1.3rem; }
+    .detail-header .migration-summary { flex-direction: column; }
+    .nearby-inputs { flex-direction: column; }
+    .nearby-inputs #addr-input { width: 100%; }
+}
